@@ -66,13 +66,13 @@ export function ContentAndSamplesSection() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="mt-8 grid grid-cols-2 items-start gap-3 sm:mt-10 sm:gap-5">
             {SAMPLE_RECIPES.map((recipe) => (
               <article
                 key={recipe.id}
-                className="flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-ficha"
+                className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-ficha"
               >
-                <div className="aspect-[4/3] overflow-hidden bg-muted">
+                <div className="aspect-square overflow-hidden bg-muted sm:aspect-[4/3]">
                   <img
                     src={recipe.image}
                     alt={recipe.imageAlt}
@@ -83,7 +83,7 @@ export function ContentAndSamplesSection() {
                   />
                 </div>
 
-                <div className="flex flex-1 flex-col p-6">
+                <div className="flex flex-1 flex-col p-3 sm:p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-medium">
                     <span className="rounded-full bg-sage-soft px-3 py-1 text-primary">
                       {recipe.code} • {recipe.category}
@@ -94,7 +94,7 @@ export function ContentAndSamplesSection() {
                     </span>
                   </div>
 
-                  <h3 className="mt-3 text-2xl font-semibold text-foreground">{recipe.title}</h3>
+                  <h3 className="mt-3 text-base font-semibold text-foreground sm:text-xl">{recipe.title}</h3>
 
                   <div className="mt-4">
                     <h4 className="font-[var(--font-sans)] text-xs font-semibold tracking-wider text-muted-foreground uppercase">
@@ -114,7 +114,7 @@ export function ContentAndSamplesSection() {
                     <h4 className="font-[var(--font-sans)] text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                       Preparo resumido
                     </h4>
-                    <ol className="mt-2 space-y-1.5 text-sm leading-relaxed text-muted-foreground">
+                    <ol className="mt-2 space-y-1 text-xs leading-relaxed text-muted-foreground sm:space-y-1.5 sm:text-sm">
                       {recipe.steps.map((step, idx) => (
                         <li key={step}>
                           <span className="font-semibold text-foreground">{idx + 1}. </span>
@@ -124,7 +124,7 @@ export function ContentAndSamplesSection() {
                     </ol>
                   </div>
 
-                  <p className="mt-5 rounded-xl border border-primary/20 bg-sage-soft/75 px-3.5 py-2.5 text-xs font-semibold text-primary">
+                  <p className="mt-3 rounded-xl border border-primary/20 bg-sage-soft/75 px-2.5 py-2 text-[10px] font-semibold leading-snug text-primary sm:mt-5 sm:px-3.5 sm:py-2.5 sm:text-xs">
                     {recipe.portionNote}
                   </p>
                 </div>
