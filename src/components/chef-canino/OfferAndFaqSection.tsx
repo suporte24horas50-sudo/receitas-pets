@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { AlertTriangle, Check, Info, ShieldAlert } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Check, Clock, Gift, X } from "lucide-react";
 
 import {
   Accordion,
@@ -9,16 +9,27 @@ import {
 } from "@/components/ui/accordion";
 import { COMMERCIAL_CONFIG, FAQ_ITEMS } from "@/data/chef-canino-content";
 
-const MAIN_PLAN_FEATURES = [
-  "Material digital Chef Canino com +150 receitas caseiras para cães",
-  "Fichas visuais organizadas por categorias para consulta rápida",
-  "Preparos simples com ingredientes comuns e sem temperos",
-  "Leitura confortável no celular, tablet, computador ou impressão caseira",
-  "Acesso digital após a confirmação da compra",
+const BASIC_PLAN_FEATURES = [
+  "E-book digital com 150+ receitas caseiras para cães",
+  "Receitas organizadas em fichas visuais",
+  "Ingredientes e modo de preparo em consulta prática",
+  "Acesso pelo celular, tablet ou computador",
 ];
 
-const TOXIC_ITEMS_NOTE =
-  "Evite sempre ingredientes tóxicos ou inadequados para cães, incluindo cebola, alho, uvas e passas, chocolate, xilitol, macadâmia, ossos cozidos, excesso de sal e temperos.";
+const COMPLETE_PLAN_FEATURES = [
+  "Tudo o que está incluído no Plano Básico",
+  "10 receitas de petiscos naturais do Chef Canino",
+  "Guia de alimentação saudável para pets",
+  "Guia de sobras seguras para pets",
+  "Planner de alimentação do cachorro",
+  "Guia rápido de alimentos seguros e proibidos",
+  "Lista de compras semanal",
+];
+
+const BASIC_CHECKOUT_URL = "https://pay.cakto.com.br/32ausgf_1411085";
+const COMPLETE_CHECKOUT_URL = "https://pay.cakto.com.br/343pp3u";
+const UPSELL_CHECKOUT_URL = "https://pay.cakto.com.br/ipy5v42";
+const UPSELL_DURATION_SECONDS = 5 * 60;
 
 function GuaranteeSectionHidden() {
   // Mantido oculto até confirmação oficial da política de reembolso/garantia.
@@ -29,7 +40,50 @@ function GuaranteeSectionHidden() {
 }
 
 export function OfferAndFaqSection() {
-  const [showCheckoutNotice, setShowCheckoutNotice] = useState(false);
+  const [upsellOpen, setUpsellOpen] = useState(false);
+  const [upsellDeadline, setUpsellDeadline] = useState<number | null>(null);
+  const [upsellSecondsLeft, setUpsellSecondsLeft] = useState(UPSELL_DURATION_SECONDS);
+  const [upsellExpired, setUpsellExpired] = useState(false);
+
+  const openUpsell = () => {
+    const storageKey = "chef-canino-upsell-deadline-v1";
+    let deadline: number;
+
+    try {
+      const savedDeadline = Number(window.localStorage.getItem(storageKey));
+      if (Number.isFinite(savedDeadline) && savedDeadline > 0) {
+        deadline = savedDeadline;
+      } else {
+        deadline = Date.now() + UPSELL_DURATION_SECONDS * 1000;
+        window.localStorage.setItem(storageKey, String(deadline));
+      }
+    } catch {
+      deadline = Date.now() + UPSELL_DURATION_SECONDS * 1000;
+    }
+
+    const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    setUpsellDeadline(deadline);
+    setUpsellSecondsLeft(remaining);
+    setUpsellExpired(remaining === 0);
+    setUpsellOpen(true);
+  };
+
+  useEffect(() => {
+    if (!upsellOpen || upsellDeadline === null) return;
+
+    const updateCountdown = () => {
+      const remaining = Math.max(0, Math.ceil((upsellDeadline - Date.now()) / 1000));
+      setUpsellSecondsLeft(remaining);
+      if (remaining === 0) setUpsellExpired(true);
+    };
+
+    updateCountdown();
+    const intervalId = window.setInterval(updateCountdown, 1000);
+    return () => window.clearInterval(intervalId);
+  }, [upsellOpen, upsellDeadline]);
+
+  const upsellMinutes = String(Math.floor(upsellSecondsLeft / 60)).padStart(2, "0");
+  const upsellSeconds = String(upsellSecondsLeft % 60).padStart(2, "0");
 
   return (
     <>
@@ -136,51 +190,83 @@ export function OfferAndFaqSection() {
               Escolha como conhecer o Chef Canino
             </h2>
             <p className="mt-3 text-base leading-relaxed text-white/85">
-              Estrutura pronta para revisão comercial. Os valores e o link oficial de pagamento serão
-              ativados assim que forem confirmados.
-            </p>
-          </div>
-
-          <div
-            role="note"
-            className="mx-auto mt-8 flex max-w-4xl items-start gap-3 rounded-2xl border border-warning-border bg-warning-surface px-5 py-4 text-sm text-foreground"
-          >
-            <Info className="mt-0.5 size-5 shrink-0 text-terracotta" aria-hidden="true" />
-            <p className="leading-relaxed">
-              <strong>Configuração pendente antes da publicação:</strong> preço oficial, link real de
-              checkout e eventuais bônus adicionais ainda precisam ser definidos e inseridos nesta
-              seção antes de colocar a página no ar.
+              Escolha o plano ideal para sua rotina e tenha suas receitas organizadas em um só lugar.
             </p>
           </div>
 
           <div className="mx-auto mt-8 grid max-w-5xl grid-cols-2 items-stretch gap-3 sm:gap-6">
             <article className="flex min-w-0 flex-col rounded-2xl border-2 border-primary bg-card p-3 shadow-editorial sm:rounded-3xl sm:p-7">
-              <span className="w-fit rounded-full bg-sage-soft px-3.5 py-1 text-xs font-semibold text-primary">
-                Opção principal disponível
+              <span className="w-fit rounded-full bg-sage-soft px-3 py-1 text-[10px] font-bold text-primary sm:px-3.5 sm:text-xs">
+                PLANO BÁSICO
               </span>
 
               <h3 className="mt-3 text-base font-semibold leading-tight text-foreground sm:mt-4 sm:text-2xl">
                 Chef Canino — 150+ Receitas
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                O guia digital completo de fichas visuais para variar a rotina de preparos caseiros
-                com praticidade e carinho.
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                O essencial para começar: e-book digital com mais de 150 receitas caseiras para cães.
               </p>
 
               <div className="mt-4 rounded-xl border border-border bg-sand-soft/80 px-2.5 py-3 sm:mt-6 sm:rounded-2xl sm:px-4 sm:py-3.5">
-                <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                  Investimento
+                <p className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase sm:text-xs">
+                  Acesso por
                 </p>
-                <p className="mt-1 font-[var(--font-display)] text-base font-semibold text-foreground sm:text-xl">
-                  Preço a configurar antes da publicação
+                <p className="mt-1 font-[var(--font-display)] text-2xl font-bold text-foreground sm:text-3xl">
+                  R$ 17,90
                 </p>
               </div>
 
               <ul className="mt-4 flex-1 space-y-2 text-[11px] leading-snug text-foreground sm:mt-6 sm:space-y-3 sm:text-sm">
-                {MAIN_PLAN_FEATURES.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2.5">
-                    <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-sage-soft text-primary">
-                      <Check className="size-3.5" aria-hidden="true" />
+                {BASIC_PLAN_FEATURES.map((feature) => (
+                  <li key={feature} className="flex items-start gap-2">
+                    <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-sage-soft text-primary sm:size-5">
+                      <Check className="size-3 sm:size-3.5" aria-hidden="true" />
+                    </span>
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-4 sm:mt-7">
+                <button
+                  type="button"
+                  onClick={openUpsell}
+                  className="inline-flex min-h-10 w-full items-center justify-center rounded-full bg-terracotta px-2 py-2.5 text-center text-[10px] font-semibold leading-tight tracking-wide text-terracotta-foreground shadow-sm transition-opacity hover:opacity-95 sm:min-h-12 sm:px-5 sm:text-sm"
+                >
+                  QUERO O PLANO BÁSICO
+                </button>
+                <p className="mt-2 text-center text-[10px] leading-snug text-muted-foreground sm:text-xs">
+                  Veja uma condição especial antes de finalizar.
+                </p>
+              </div>
+            </article>
+
+            <article className="relative flex min-w-0 flex-col rounded-2xl border-2 border-[#d6a51d] bg-card p-3 shadow-editorial sm:rounded-3xl sm:p-7">
+              <span className="w-fit rounded-full bg-[#d6a51d] px-3 py-1 text-[10px] font-bold text-[#302419] sm:px-3.5 sm:text-xs">
+                MAIS VANTAJOSO
+              </span>
+
+              <h3 className="mt-3 text-base font-semibold leading-tight text-foreground sm:mt-4 sm:text-2xl">
+                Chef Canino Completo
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                O e-book com 150+ receitas e os 6 bônus exclusivos para complementar sua rotina.
+              </p>
+
+              <div className="mt-4 rounded-xl border border-[#d6a51d]/50 bg-[#fbf3d9] px-2.5 py-3 sm:mt-6 sm:rounded-2xl sm:px-4 sm:py-3.5">
+                <p className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase sm:text-xs">
+                  Acesso por
+                </p>
+                <p className="mt-1 font-[var(--font-display)] text-2xl font-bold text-foreground sm:text-3xl">
+                  R$ 24,90
+                </p>
+              </div>
+
+              <ul className="mt-4 flex-1 space-y-2 text-[11px] leading-snug text-foreground sm:mt-6 sm:space-y-3 sm:text-sm">
+                {COMPLETE_PLAN_FEATURES.map((feature) => (
+                  <li key={feature} className="flex items-start gap-2">
+                    <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-sage-soft text-primary sm:size-5">
+                      <Check className="size-3 sm:size-3.5" aria-hidden="true" />
                     </span>
                     <span>{feature}</span>
                   </li>
@@ -189,66 +275,14 @@ export function OfferAndFaqSection() {
 
               <div className="mt-4 sm:mt-7">
                 <a
-                  href={COMMERCIAL_CONFIG.checkoutUrl}
-                  onClick={(event) => {
-                    if (!COMMERCIAL_CONFIG.priceConfigured) {
-                      event.preventDefault();
-                      setShowCheckoutNotice(true);
-                    }
-                  }}
-                  className="inline-flex min-h-10 w-full items-center justify-center rounded-full bg-terracotta px-2 py-2.5 text-center text-[10px] font-semibold leading-tight tracking-wide text-terracotta-foreground shadow-sm transition-opacity hover:opacity-95 sm:min-h-12 sm:px-5 sm:text-sm"
+                  href={COMPLETE_CHECKOUT_URL}
+                  className="inline-flex min-h-10 w-full items-center justify-center rounded-full bg-[#315b38] px-2 py-2.5 text-center text-[10px] font-semibold leading-tight text-white shadow-sm transition-opacity hover:opacity-95 sm:min-h-12 sm:px-5 sm:text-sm"
                 >
-                  QUERO CONHECER O CHEF CANINO
+                  QUERO O PLANO COMPLETO
                 </a>
-                {showCheckoutNotice ? (
-                  <p
-                    role="status"
-                    className="mt-3 rounded-xl border border-border bg-sand-soft px-3.5 py-2.5 text-center text-xs leading-relaxed text-foreground"
-                  >
-                    Botão em modo de pré-revisão: vincule aqui o link oficial de checkout após
-                    confirmar o preço e a plataforma de pagamento.
-                  </p>
-                ) : (
-                  <p className="mt-2.5 text-center text-xs text-muted-foreground">
-                    Link de checkout será conectado após definição comercial.
-                  </p>
-                )}
-              </div>
-            </article>
-
-            <article className="flex min-w-0 flex-col rounded-2xl border border-dashed border-border bg-card p-3 shadow-ficha sm:rounded-3xl sm:p-7">
-              <span className="w-fit rounded-full bg-muted px-3.5 py-1 text-xs font-semibold text-muted-foreground">
-                Comparativo opcional • Em definição
-              </span>
-
-              <h3 className="mt-3 text-base font-semibold leading-tight text-foreground sm:mt-4 sm:text-2xl">
-                Chef Canino Completo
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Espaço reservado caso a oferta conte com uma versão ampliada com materiais extras
-                futuros.
-              </p>
-
-              <div className="mt-4 flex-1 space-y-2 rounded-xl border border-border/80 bg-background/80 p-2.5 text-[11px] leading-snug text-muted-foreground sm:mt-6 sm:space-y-3 sm:rounded-2xl sm:p-4 sm:text-sm">
-                <p className="font-semibold text-foreground">O que pode compor esta opção:</p>
-                <p>• Tudo o que acompanha o plano principal Chef Canino — 150+ Receitas.</p>
-                <p>
-                  • Espaço editável para bônus adicionais ainda não definidos (exibir somente após
-                  confirmação real dos materiais).
+                <p className="mt-2 text-center text-[10px] leading-snug text-muted-foreground sm:text-xs">
+                  Pagamento único de R$ 24,90.
                 </p>
-              </div>
-
-              <div className="mt-4 sm:mt-6">
-                <a
-                  href="#oferta"
-                  onClick={(event) => {
-                    event.preventDefault();
-                    setShowCheckoutNotice(true);
-                  }}
-                  className="inline-flex min-h-10 w-full items-center justify-center rounded-full border border-border bg-background px-2 py-2.5 text-center text-[10px] font-semibold leading-tight text-foreground transition-colors hover:bg-muted sm:min-h-11 sm:px-5 sm:text-sm"
-                >
-                  Plano em configuração
-                </a>
               </div>
             </article>
           </div>
@@ -256,6 +290,87 @@ export function OfferAndFaqSection() {
           <GuaranteeSectionHidden />
         </div>
       </section>
+
+      {upsellOpen && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/65 px-4 py-6"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setUpsellOpen(false);
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="chef-canino-upsell-title"
+            className="relative my-auto w-full max-w-md rounded-3xl border border-[#e4d29c] bg-[#fffaf0] p-5 shadow-2xl sm:p-7"
+          >
+            <button
+              type="button"
+              onClick={() => setUpsellOpen(false)}
+              aria-label="Fechar oferta especial"
+              className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-black/5 hover:text-foreground"
+            >
+              <X className="size-5" aria-hidden="true" />
+            </button>
+
+            <div className="text-center">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#d6a51d] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#302419]">
+                <Gift className="size-3.5" aria-hidden="true" />
+                Condição especial de upgrade
+              </span>
+              <h2 id="chef-canino-upsell-title" className="mt-4 text-2xl font-bold leading-tight text-[#302419] sm:text-3xl">
+                Espere! Leve o Chef Canino Completo
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#665847]">
+                Por apenas <strong>R$ 19,90</strong>, você leva o e-book com 150+ receitas e os 6 bônus exclusivos.
+              </p>
+            </div>
+
+            <div className="mt-5 rounded-2xl border border-[#d8c79b] bg-white px-4 py-4 text-center">
+              <p className="text-xs font-semibold text-muted-foreground line-through">
+                De R$ 24,90
+              </p>
+              <p className="mt-1 font-[var(--font-display)] text-4xl font-bold text-[#315b39]">
+                R$ 19,90
+              </p>
+              <p className="mt-1 text-xs font-semibold text-[#315b39]">
+                E-book + todos os 6 bônus
+              </p>
+            </div>
+
+            <div className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-[#315b39] px-4 py-3 text-white">
+              <Clock className="size-4" aria-hidden="true" />
+              <span className="text-xs font-bold uppercase tracking-wide">Esta condição termina em</span>
+              <span className="font-mono text-lg font-bold tabular-nums">
+                {upsellMinutes}:{upsellSeconds}
+              </span>
+            </div>
+
+            {upsellExpired ? (
+              <div className="mt-4 rounded-xl border border-[#e5c6a3] bg-[#fff2e8] px-4 py-3 text-center text-sm text-[#784a35]">
+                O prazo desta condição especial terminou. Você ainda pode seguir com o Plano Básico.
+              </div>
+            ) : (
+              <a
+                href={UPSELL_CHECKOUT_URL}
+                className="mt-5 inline-flex min-h-14 w-full items-center justify-center rounded-full bg-[#e5ad16] px-5 py-3 text-center text-sm font-extrabold leading-tight text-[#302419] shadow-md transition-transform hover:scale-[1.01] sm:text-base"
+              >
+                SIM! QUERO O COMPLETO POR R$ 19,90
+              </a>
+            )}
+
+            <a
+              href={BASIC_CHECKOUT_URL}
+              className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-full border border-[#c8bca8] bg-transparent px-4 py-2.5 text-center text-xs font-semibold text-[#625747] transition-colors hover:bg-black/5"
+            >
+              Não, quero continuar com o Básico por R$ 17,90
+            </a>
+            <p className="mt-3 text-center text-[10px] leading-relaxed text-[#857968]">
+              A condição de R$ 19,90 é apresentada neste aviso de upgrade; o checkout é processado pela Cakto.
+            </p>
+          </div>
+        </div>
+      )}
 
       <section id="duvidas" className="scroll-mt-24 bg-background py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
