@@ -33,6 +33,62 @@ export function OfferAndFaqSection() {
 
   return (
     <>
+      <section id="bonus" className="scroll-mt-24 border-b border-border/70 bg-sage-soft/55 py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="inline-flex rounded-full bg-card px-4 py-1.5 text-xs font-semibold tracking-wider text-primary uppercase">
+              Conteúdo incluído
+            </span>
+            <h2 className="mt-4 text-3xl font-semibold text-foreground sm:text-4xl">
+              Veja tudo o que acompanha o Chef Canino
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+              Antes de conhecer o investimento, confira o conteúdo e os recursos que você terá para consultar na rotina.
+            </p>
+          </div>
+
+          <div className="mx-auto mt-10 grid max-w-5xl gap-5 sm:grid-cols-2">
+            <article className="rounded-3xl border border-primary/25 bg-card p-6 shadow-ficha sm:p-7">
+              <p className="text-xs font-semibold tracking-wider text-primary uppercase">Material principal</p>
+              <h3 className="mt-3 text-2xl font-semibold text-foreground">150+ receitas caseiras para cães</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Um repertório digital organizado para facilitar a consulta e o planejamento dos preparos.
+              </p>
+            </article>
+            <article className="rounded-3xl border border-border bg-card p-6 shadow-ficha sm:p-7">
+              <p className="text-xs font-semibold tracking-wider text-primary uppercase">Formato visual</p>
+              <h3 className="mt-3 text-2xl font-semibold text-foreground">Fichas práticas e fáceis de consultar</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Cada ficha reúne ingredientes e modo de preparo em uma apresentação direta, para consultar no celular, tablet ou computador.
+              </p>
+            </article>
+            <article className="rounded-3xl border border-border bg-card p-6 shadow-ficha sm:p-7">
+              <p className="text-xs font-semibold tracking-wider text-primary uppercase">Conteúdo organizado</p>
+              <h3 className="mt-3 text-2xl font-semibold text-foreground">Categorias para encontrar ideias</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Proteínas cozidas, acompanhamentos, petiscos assados e combinações simples.
+              </p>
+            </article>
+            <article className="rounded-3xl border border-border bg-card p-6 shadow-ficha sm:p-7">
+              <p className="text-xs font-semibold tracking-wider text-primary uppercase">Consulta flexível</p>
+              <h3 className="mt-3 text-2xl font-semibold text-foreground">Acesso digital e opção de impressão</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Consulte as fichas na tela ou imprima as que desejar manter à mão.
+              </p>
+            </article>
+          </div>
+
+          <div className="mt-10 flex justify-center">
+            <a
+              href="#oferta"
+              className="inline-flex min-h-14 w-full max-w-xl items-center justify-center rounded-full bg-terracotta px-6 py-4 text-center text-sm font-bold text-terracotta-foreground shadow-sm transition-opacity hover:opacity-95 sm:text-base"
+            >
+              CONTINUAR PARA O RESUMO E INVESTIMENTO
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section id="oferta" className="scroll-mt-24 border-b border-border/70 bg-sand-soft/75 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
