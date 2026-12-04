@@ -217,43 +217,6 @@ export function OfferAndFaqSection() {
         </div>
       </section>
 
-      <section id="seguranca" className="scroll-mt-24 border-b border-border/70 bg-background py-14 sm:py-16">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl border border-warning-border bg-warning-surface p-6 shadow-ficha sm:p-8">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-card text-terracotta shadow-sm">
-                <ShieldAlert className="size-5" aria-hidden="true" />
-              </span>
-
-              <div className="space-y-3">
-                <h2 className="text-2xl font-semibold text-foreground sm:text-3xl">
-                  Aviso importante de segurança e responsabilidade veterinária
-                </h2>
-                <p className="text-sm leading-relaxed text-foreground sm:text-base">
-                  As receitas do <strong>Chef Canino</strong> são um material exclusivamente
-                  informativo e culinário. Elas <strong>não substituem</strong> avaliação,
-                  diagnóstico, prescrição ou formulação individual de um médico-veterinário ou
-                  nutricionista veterinário.
-                </p>
-                <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  As necessidades nutricionais variam de acordo com idade, porte, nível de atividade,
-                  condição clínica, alergias e dieta atual de cada cão. Não apresentamos estas
-                  receitas como dieta completa e balanceada, nem recomendamos a substituição integral
-                  da ração ou de alimentação prescrita sem acompanhamento profissional.
-                </p>
-                <p className="flex items-start gap-2 rounded-2xl border border-warning-border/80 bg-card/80 px-4 py-3 text-xs leading-relaxed text-foreground sm:text-sm">
-                  <AlertTriangle className="mt-0.5 size-4 shrink-0 text-terracotta" aria-hidden="true" />
-                  <span>
-                    {TOXIC_ITEMS_NOTE} Consulte sempre o veterinário antes de introduzir novas
-                    receitas na rotina do seu cão.
-                  </span>
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section id="duvidas" className="scroll-mt-24 bg-background py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
