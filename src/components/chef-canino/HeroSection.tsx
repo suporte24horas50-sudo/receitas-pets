@@ -38,6 +38,8 @@ export function HeroSection() {
             width={1200}
             height={912}
             fetchPriority="high"
+            loading="eager"
+            decoding="async"
             className="max-h-[600px] w-full object-contain"
           />
         </div>
