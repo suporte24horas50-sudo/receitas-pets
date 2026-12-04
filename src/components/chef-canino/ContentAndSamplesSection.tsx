@@ -145,12 +145,6 @@ export function ContentAndSamplesSection() {
             </Button>
           </div>
 
-          <p className="mt-8 rounded-2xl border border-warning-border bg-warning-surface px-5 py-4 text-xs leading-relaxed text-foreground sm:text-sm">
-            <strong>Nota sobre as amostras:</strong> as fichas exibidas acima são exemplos
-            ilustrativos de preparo caseiro simples. Elas não constituem uma dieta completa e
-            balanceada nem são indicadas indistintamente para todos os cães. Consulte sempre um
-            médico-veterinário antes de introduzir novas receitas ou ajustar a alimentação.
-          </p>
         </div>
       </section>
     </>
