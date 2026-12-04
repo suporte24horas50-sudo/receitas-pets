@@ -8,7 +8,7 @@ const CATEGORY_ICONS = [Drumstick, Salad, Cookie, Utensils] as const;
 export function ContentAndSamplesSection() {
   return (
     <>
-      <section id="conteudo" className="scroll-mt-24 border-b border-border/70 bg-background py-16 sm:py-20">
+      <section id="conteudo" className="render-when-near scroll-mt-24 border-b border-border/70 bg-background py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <h2 className="text-3xl font-semibold text-foreground sm:text-4xl">
@@ -54,7 +54,7 @@ export function ContentAndSamplesSection() {
         </div>
       </section>
 
-      <section id="amostras" className="scroll-mt-24 border-b border-border/70 bg-sand-soft/70 py-16 sm:py-20">
+      <section id="amostras" className="render-when-near scroll-mt-24 border-b border-border/70 bg-sand-soft/70 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <h2 className="text-3xl font-semibold text-foreground sm:text-4xl">
@@ -79,6 +79,7 @@ export function ContentAndSamplesSection() {
                     width={960}
                     height={720}
                     loading="lazy"
+                    decoding="async"
                     className="size-full object-cover"
                   />
                 </div>
