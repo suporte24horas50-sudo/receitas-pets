@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { SiteHeader, MobileStickyCta } from "@/components/chef-canino/SiteHeader";
+import { MobileStickyCta } from "@/components/chef-canino/SiteHeader";
 import { SiteFooter } from "@/components/chef-canino/SiteFooter";
 
 function NotFoundComponent() {
@@ -130,7 +130,6 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col bg-background text-foreground">
-        <SiteHeader />
         <main id="conteudo-principal" className="flex-1 pb-20 md:pb-0">
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
