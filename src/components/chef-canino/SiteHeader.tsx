@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BookOpen, Menu, UtensilsCrossed } from "lucide-react";
+import { Menu, UtensilsCrossed } from "lucide-react";
 
 import { NAV_LINKS } from "@/data/chef-canino-content";
 import {
@@ -51,13 +51,6 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href="#oferta"
-            className="hidden items-center justify-center rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-terracotta-foreground shadow-sm transition-opacity hover:opacity-90 md:inline-flex"
-          >
-            Ver o guia
-          </a>
-
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <button
@@ -93,14 +86,6 @@ export function SiteHeader() {
                 >
                   Segurança veterinária
                 </a>
-                <a
-                  href="#oferta"
-                  onClick={() => setOpen(false)}
-                  className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-terracotta px-5 py-3 text-sm font-semibold text-terracotta-foreground"
-                >
-                  <BookOpen className="size-4" aria-hidden="true" />
-                  Conhecer o Chef Canino
-                </a>
               </nav>
             </SheetContent>
           </Sheet>
@@ -111,20 +96,6 @@ export function SiteHeader() {
 }
 
 export function MobileStickyCta() {
-  return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border/80 bg-background/95 px-4 py-3 shadow-editorial backdrop-blur-md md:hidden">
-      <div className="mx-auto flex max-w-md items-center justify-between gap-3">
-        <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-foreground">Chef Canino</p>
-          <p className="truncate text-xs text-muted-foreground">Guia digital • 150+ receitas</p>
-        </div>
-        <a
-          href="#oferta"
-          className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-terracotta-foreground shadow-sm transition-opacity hover:opacity-90"
-        >
-          Ver oferta
-        </a>
-      </div>
-    </div>
-  );
+  // A chamada para ação só aparece depois da apresentação do conteúdo e das amostras.
+  return null;
 }
