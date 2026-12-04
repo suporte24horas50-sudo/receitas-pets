@@ -1,6 +1,6 @@
 import { UtensilsCrossed } from "lucide-react";
 
-import { COMMERCIAL_CONFIG, NAV_LINKS } from "@/data/chef-canino-content";
+import { NAV_LINKS } from "@/data/chef-canino-content";
 
 export function SiteFooter() {
   return (
@@ -40,12 +40,16 @@ export function SiteFooter() {
 
           <div className="md:col-span-4">
             <h2 className="font-[var(--font-sans)] text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-              Contato e políticas (a configurar)
+              Suporte
             </h2>
-            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-              <li>Suporte: {COMMERCIAL_CONFIG.supportEmailPlaceholder}</li>
-              <li>Documentos legais: {COMMERCIAL_CONFIG.termsPlaceholder}</li>
-            </ul>
+            <p className="mt-3 text-sm text-muted-foreground">
+              <a
+                href="mailto:suporte24horas50@gmail.com"
+                className="transition-colors hover:text-foreground"
+              >
+                suporte24horas50@gmail.com
+              </a>
+            </p>
           </div>
         </div>
 
