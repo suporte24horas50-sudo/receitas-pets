@@ -1,4 +1,5 @@
-import { Clock, Cookie, Drumstick, Info, Salad, Utensils } from "lucide-react";
+import { ArrowRight, Clock, Cookie, Drumstick, Info, Salad, Utensils } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 import { CONTENT_CATEGORIES, SAMPLE_RECIPES } from "@/data/chef-canino-content";
 
@@ -129,6 +130,19 @@ export function ContentAndSamplesSection() {
                 </div>
               </article>
             ))}
+          </div>
+
+          <div className="mt-10 flex justify-center">
+            <Button
+              asChild
+              size="lg"
+              className="h-auto min-h-14 w-full max-w-xl gap-3 rounded-full bg-terracotta px-6 py-4 text-sm font-bold whitespace-normal text-terracotta-foreground shadow-sm hover:opacity-95 sm:text-base"
+            >
+              <a href="#bonus">
+                VER TUDO O QUE ACOMPANHA O CHEF CANINO
+                <ArrowRight aria-hidden="true" />
+              </a>
+            </Button>
           </div>
 
           <p className="mt-8 rounded-2xl border border-warning-border bg-warning-surface px-5 py-4 text-xs leading-relaxed text-foreground sm:text-sm">
