@@ -1,7 +1,6 @@
-import { ArrowRight, BookOpen, Check, FolderOpen, Smartphone } from "lucide-react";
+import { BookOpen, Check, FolderOpen, Smartphone } from "lucide-react";
 
 import heroChefCanino from "@/assets/hero-chef-canino.jpg";
-import { Button } from "@/components/ui/button";
 import { HERO_CONTENT, TRUST_BENEFITS } from "@/data/chef-canino-content";
 
 const TRUST_ICONS = [BookOpen, FolderOpen, Smartphone] as const;
@@ -27,24 +26,9 @@ export function HeroSection() {
               </li>
             ))}
           </ul>
-          <div className="mt-8 max-w-lg">
-            <Button
-              asChild
-              size="lg"
-              className="h-auto min-h-14 w-full gap-3 rounded-md bg-hero-accent px-4 py-4 text-sm font-bold whitespace-normal text-hero-accent-foreground shadow-none hover:bg-hero-accent/90 sm:text-base"
-            >
-              <a href="#oferta">
-                {HERO_CONTENT.cta}
-                <ArrowRight aria-hidden="true" />
-              </a>
-            </Button>
-            <Button asChild variant="link" className="mt-2 h-auto px-0 py-2 text-hero-foreground">
-              <a href="#amostras">{HERO_CONTENT.samplesCta}</a>
-            </Button>
-            <p className="mt-3 text-xs leading-relaxed text-hero-muted">
-              {HERO_CONTENT.disclaimer}
-            </p>
-          </div>
+          <p className="mt-8 max-w-lg text-xs leading-relaxed text-hero-muted">
+            {HERO_CONTENT.disclaimer}
+          </p>
         </div>
         <div className="flex min-w-0 items-center justify-center">
           {/* Foto atual provisória: substituir somente quando o anexo do usuário estiver disponível. */}
