@@ -88,7 +88,7 @@ export function OfferAndFaqSection() {
 
   return (
     <>
-      <section id="bonus" className="scroll-mt-24 border-b border-border/70 bg-[#f4f0e4] py-14 sm:py-20">
+      <section id="bonus" className="render-when-near scroll-mt-24 border-b border-border/70 bg-[#f4f0e4] py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-flex rounded-full bg-[#d6a51d] px-4 py-1.5 text-[10px] font-bold tracking-wider text-[#302419] uppercase">
@@ -184,7 +184,7 @@ export function OfferAndFaqSection() {
         </div>
       </section>
 
-      <section id="oferta" className="scroll-mt-24 border-b border-[#405b47] bg-[#4f6b55] py-14 sm:py-20">
+      <section id="oferta" className="render-when-near scroll-mt-24 border-b border-[#405b47] bg-[#4f6b55] py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-semibold text-white sm:text-4xl">
@@ -376,7 +376,7 @@ export function OfferAndFaqSection() {
         </div>
       )}
 
-      <section id="duvidas" className="scroll-mt-24 bg-background py-16 sm:py-20">
+      <section id="duvidas" className="render-when-near scroll-mt-24 bg-background py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="text-3xl font-semibold text-foreground sm:text-4xl">
