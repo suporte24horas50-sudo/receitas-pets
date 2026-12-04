@@ -68,6 +68,23 @@ export const TRUST_BENEFITS = [
   "Acesso digital",
 ] as const;
 
+export const HERO_CONTENT = {
+  badge: "GUIA DIGITAL • 150+ RECEITAS",
+  title: "Chef Canino",
+  highlight: "150+ Receitas Caseiras para Cães",
+  description:
+    "Mais variedade e carinho na rotina alimentar do seu cão, com fichas visuais práticas, fáceis de consultar e simples de preparar.",
+  bullets: [
+    "Fichas visuais claras, no celular ou impressas",
+    "Preparo descomplicado com ingredientes do dia a dia",
+    "Receitas organizadas por categoria",
+  ],
+  cta: "QUERO CONHECER O CHEF CANINO",
+  samplesCta: "Ver fichas de exemplo",
+  disclaimer: "Material informativo. Não substitui consulta nem orientação de médico-veterinário.",
+  imageAlt: "Tutora preparando comida caseira para seu cão em uma cozinha iluminada",
+} as const;
+
 export const CONTENT_CATEGORIES: CategoryItem[] = [
   {
     id: "proteinas",
