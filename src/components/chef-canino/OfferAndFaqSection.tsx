@@ -89,13 +89,13 @@ export function OfferAndFaqSection() {
         </div>
       </section>
 
-      <section id="oferta" className="scroll-mt-24 border-b border-border/70 bg-sage-soft py-14 sm:py-20">
+      <section id="oferta" className="scroll-mt-24 border-b border-[#405b47] bg-[#4f6b55] py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold text-foreground sm:text-4xl">
+            <h2 className="text-3xl font-semibold text-white sm:text-4xl">
               Escolha como conhecer o Chef Canino
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+            <p className="mt-3 text-base leading-relaxed text-white/85">
               Estrutura pronta para revisão comercial. Os valores e o link oficial de pagamento serão
               ativados assim que forem confirmados.
             </p>
