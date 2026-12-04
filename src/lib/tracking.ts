@@ -61,3 +61,12 @@ export function trackInitiateCheckout(
     { eventID: eventId },
   );
 }
+
+/** Microsoft Clarity — script fornecido pelo usuário, carregado uma única vez no root head. */
+export const CLARITY_SCRIPT = `
+(function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "znlho7vgce");
+`;
