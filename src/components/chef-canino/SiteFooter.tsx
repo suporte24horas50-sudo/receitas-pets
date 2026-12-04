@@ -35,14 +35,6 @@ export function SiteFooter() {
                   </a>
                 </li>
               ))}
-              <li>
-                <a
-                  href="#seguranca"
-                  className="text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  Segurança veterinária
-                </a>
-              </li>
             </ul>
           </div>
 
@@ -59,12 +51,6 @@ export function SiteFooter() {
 
         <div className="mt-10 border-t border-border pt-6 text-xs leading-relaxed text-muted-foreground">
           <p>
-            <strong>Aviso informativo:</strong> o Chef Canino tem caráter exclusivamente educativo e
-            culinário. As receitas não constituem dieta completa e balanceada nem substituem
-            avaliação, prescrição ou acompanhamento de médico-veterinário ou nutricionista
-            veterinário.
-          </p>
-          <p className="mt-3">
             © {new Date().getFullYear()} Chef Canino. Página em modo de pré-revisão — dados
             comerciais e legais pendentes de configuração antes da publicação.
           </p>
