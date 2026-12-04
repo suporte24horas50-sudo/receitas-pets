@@ -221,3 +221,16 @@
 @utility shadow-ficha {
   box-shadow: var(--shadow-card);
 }
+
+
+/* Renderiza as seções mais distantes quando estiverem próximas da viewport.
+   O conteúdo continua no HTML e todas as seções permanecem disponíveis. */
+.render-when-near {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
+/* Evita bloquear a pintura enquanto imagens secundárias são decodificadas. */
+img {
+  max-width: 100%;
+}
