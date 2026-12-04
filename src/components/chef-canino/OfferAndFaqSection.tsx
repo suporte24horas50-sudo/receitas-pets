@@ -8,6 +8,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { COMMERCIAL_CONFIG, FAQ_ITEMS } from "@/data/chef-canino-content";
+import { trackInitiateCheckout } from "@/lib/tracking";
 
 const BASIC_PLAN_FEATURES = [
   "E-book digital com 150+ receitas caseiras para cães",
@@ -276,6 +277,7 @@ export function OfferAndFaqSection() {
               <div className="mt-4 sm:mt-7">
                 <a
                   href={COMPLETE_CHECKOUT_URL}
+                  onClick={() => trackInitiateCheckout(24.90, "completo", "Chef Canino Completo — R$ 24,90")}
                   className="inline-flex min-h-10 w-full items-center justify-center rounded-full bg-[#315b38] px-2 py-2.5 text-center text-[10px] font-semibold leading-tight text-white shadow-sm transition-opacity hover:opacity-95 sm:min-h-12 sm:px-5 sm:text-sm"
                 >
                   QUERO O PLANO COMPLETO
@@ -353,6 +355,7 @@ export function OfferAndFaqSection() {
             ) : (
               <a
                 href={UPSELL_CHECKOUT_URL}
+                onClick={() => trackInitiateCheckout(19.90, "upgrade", "Chef Canino Completo — oferta de upgrade R$ 19,90")}
                 className="mt-5 inline-flex min-h-14 w-full items-center justify-center rounded-full bg-[#e5ad16] px-5 py-3 text-center text-sm font-extrabold leading-tight text-[#302419] shadow-md transition-transform hover:scale-[1.01] sm:text-base"
               >
                 SIM! QUERO O COMPLETO POR R$ 19,90
@@ -361,6 +364,7 @@ export function OfferAndFaqSection() {
 
             <a
               href={BASIC_CHECKOUT_URL}
+              onClick={() => trackInitiateCheckout(17.90, "basico", "Chef Canino Básico — R$ 17,90")}
               className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-full border border-[#c8bca8] bg-transparent px-4 py-2.5 text-center text-xs font-semibold text-[#625747] transition-colors hover:bg-black/5"
             >
               Não, quero continuar com o Básico por R$ 17,90
