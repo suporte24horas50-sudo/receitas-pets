@@ -1,23 +1,49 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { ContentAndSamplesSection } from "@/components/chef-canino/ContentAndSamplesSection";
+import { HeroSection } from "@/components/chef-canino/HeroSection";
+import { OfferAndFaqSection } from "@/components/chef-canino/OfferAndFaqSection";
+import { RoutineAndPreviewSection } from "@/components/chef-canino/RoutineAndPreviewSection";
+
+const PAGE_TITLE = "Chef Canino — +150 Receitas Caseiras para Cães em Fichas Visuais";
+const PAGE_DESCRIPTION =
+  "Guia digital com mais de 150 receitas caseiras para cães em fichas visuais práticas, organizadas por categoria e simples de preparar no dia a dia.";
+
 export const Route = createFileRoute("/")({
-  component: Index,
+  component: ChefCaninoLandingPage,
+  head: () => ({
+    meta: [
+      { title: PAGE_TITLE },
+      { name: "description", content: PAGE_DESCRIPTION },
+      { property: "og:title", content: PAGE_TITLE },
+      { property: "og:description", content: PAGE_DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "/" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: PAGE_TITLE,
+          description: PAGE_DESCRIPTION,
+          inLanguage: "pt-BR",
+        }),
+      },
+    ],
+  }),
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function ChefCaninoLandingPage() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <HeroSection />
+      <ContentAndSamplesSection />
+      <RoutineAndPreviewSection />
+      <OfferAndFaqSection />
+    </>
   );
 }

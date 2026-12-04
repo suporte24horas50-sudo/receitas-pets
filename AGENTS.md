@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+
+- Keep all Chef Canino landing-page copy, sample recipe cards, and pre-publish commercial flags centralized in `src/data/chef-canino-content.ts` so price, checkout link, bonuses, and guarantee visibility can be updated from one place before publishing.
+- Organize landing-page UI sections into focused modules under `src/components/chef-canino/` rendered from `src/routes/index.tsx`, with shared header, single `<main>`, footer, and mobile sticky CTA mounted in `src/routes/__root.tsx`.
