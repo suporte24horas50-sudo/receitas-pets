@@ -8,7 +8,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -124,12 +124,51 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function OfferCountdownBar() {
+  const [secondsLeft, setSecondsLeft] = useState(15 * 60);
+
+  useEffect(() => {
+    const storageKey = "chef-canino-offer-deadline";
+    let deadline = Number(window.localStorage.getItem(storageKey));
+
+    if (!deadline || !Number.isFinite(deadline) || deadline <= Date.now()) {
+      deadline = Date.now() + 15 * 60 * 1000;
+      window.localStorage.setItem(storageKey, String(deadline));
+    }
+
+    const updateCountdown = () => {
+      setSecondsLeft(Math.max(0, Math.ceil((deadline - Date.now()) / 1000)));
+    };
+
+    updateCountdown();
+    const intervalId = window.setInterval(updateCountdown, 1000);
+    return () => window.clearInterval(intervalId);
+  }, []);
+
+  const minutes = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+  const seconds = String(secondsLeft % 60).padStart(2, "0");
+
+  return (
+    <div className="sticky top-0 z-50 flex min-h-12 items-center justify-center gap-2 bg-terracotta px-3 py-2 text-center text-sm font-bold tracking-wide text-terracotta-foreground shadow-sm sm:gap-3 sm:text-base">
+      <span>OFERTA ACABA EM</span>
+      <span
+        aria-label={`${minutes} minutos e ${seconds} segundos`}
+        aria-live="off"
+        className="rounded-md bg-black/15 px-2.5 py-1 font-mono text-base tabular-nums sm:text-lg"
+      >
+        {minutes}:{seconds}
+      </span>
+    </div>
+  );
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col bg-background text-foreground">
+        <OfferCountdownBar />
         <main id="conteudo-principal" className="flex-1 pb-20 md:pb-0">
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
