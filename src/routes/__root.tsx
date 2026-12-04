@@ -14,7 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { MobileStickyCta } from "@/components/chef-canino/SiteHeader";
 import { SiteFooter } from "@/components/chef-canino/SiteFooter";
-import { META_PIXEL_ID, META_PIXEL_SCRIPT, UTMIFY_SCRIPT } from "@/lib/tracking";
+import { CLARITY_SCRIPT, META_PIXEL_ID, META_PIXEL_SCRIPT, UTMIFY_SCRIPT } from "@/lib/tracking";
 
 function NotFoundComponent() {
   return (
@@ -118,6 +118,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: META_PIXEL_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: UTMIFY_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: CLARITY_SCRIPT }} />
       </head>
       <body>
         <noscript>
