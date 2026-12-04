@@ -51,7 +51,7 @@ export function OfferAndFaqSection() {
             <article className="rounded-3xl border border-primary/25 bg-card p-6 shadow-ficha sm:p-7">
               <p className="text-xs font-semibold tracking-wider text-primary uppercase">Material principal</p>
               <h3 className="mt-3 text-2xl font-semibold text-foreground">150+ receitas caseiras para cães</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
                 Um repertório digital organizado para facilitar a consulta e o planejamento dos preparos.
               </p>
             </article>
@@ -89,7 +89,7 @@ export function OfferAndFaqSection() {
         </div>
       </section>
 
-      <section id="oferta" className="scroll-mt-24 border-b border-border/70 bg-sand-soft/75 py-16 sm:py-20">
+      <section id="oferta" className="scroll-mt-24 border-b border-border/70 bg-sage-soft py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-semibold text-foreground sm:text-4xl">
@@ -113,13 +113,13 @@ export function OfferAndFaqSection() {
             </p>
           </div>
 
-          <div className="mx-auto mt-8 grid max-w-4xl gap-6 lg:grid-cols-12">
-            <article className="flex flex-col rounded-3xl border-2 border-primary bg-card p-7 shadow-editorial lg:col-span-7 sm:p-8">
+          <div className="mx-auto mt-8 grid max-w-5xl grid-cols-2 items-stretch gap-3 sm:gap-6">
+            <article className="flex min-w-0 flex-col rounded-2xl border-2 border-primary bg-card p-3 shadow-editorial sm:rounded-3xl sm:p-7">
               <span className="w-fit rounded-full bg-sage-soft px-3.5 py-1 text-xs font-semibold text-primary">
                 Opção principal disponível
               </span>
 
-              <h3 className="mt-4 text-2xl font-semibold text-foreground sm:text-3xl">
+              <h3 className="mt-3 text-base font-semibold leading-tight text-foreground sm:mt-4 sm:text-2xl">
                 Chef Canino — 150+ Receitas
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -127,16 +127,16 @@ export function OfferAndFaqSection() {
                 com praticidade e carinho.
               </p>
 
-              <div className="mt-6 rounded-2xl border border-border bg-sand-soft/80 px-4 py-3.5">
+              <div className="mt-4 rounded-xl border border-border bg-sand-soft/80 px-2.5 py-3 sm:mt-6 sm:rounded-2xl sm:px-4 sm:py-3.5">
                 <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                   Investimento
                 </p>
-                <p className="mt-1 font-[var(--font-display)] text-xl font-semibold text-foreground">
+                <p className="mt-1 font-[var(--font-display)] text-base font-semibold text-foreground sm:text-xl">
                   Preço a configurar antes da publicação
                 </p>
               </div>
 
-              <ul className="mt-6 flex-1 space-y-3 text-sm text-foreground">
+              <ul className="mt-4 flex-1 space-y-2 text-[11px] leading-snug text-foreground sm:mt-6 sm:space-y-3 sm:text-sm">
                 {MAIN_PLAN_FEATURES.map((feature) => (
                   <li key={feature} className="flex items-start gap-2.5">
                     <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-sage-soft text-primary">
@@ -147,7 +147,7 @@ export function OfferAndFaqSection() {
                 ))}
               </ul>
 
-              <div className="mt-7">
+              <div className="mt-4 sm:mt-7">
                 <a
                   href={COMMERCIAL_CONFIG.checkoutUrl}
                   onClick={(event) => {
@@ -156,7 +156,7 @@ export function OfferAndFaqSection() {
                       setShowCheckoutNotice(true);
                     }
                   }}
-                  className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-terracotta px-6 py-3.5 text-center text-sm font-semibold tracking-wide text-terracotta-foreground shadow-sm transition-opacity hover:opacity-95"
+                  className="inline-flex min-h-10 w-full items-center justify-center rounded-full bg-terracotta px-2 py-2.5 text-center text-[10px] font-semibold leading-tight tracking-wide text-terracotta-foreground shadow-sm transition-opacity hover:opacity-95 sm:min-h-12 sm:px-5 sm:text-sm"
                 >
                   QUERO CONHECER O CHEF CANINO
                 </a>
@@ -176,12 +176,12 @@ export function OfferAndFaqSection() {
               </div>
             </article>
 
-            <article className="flex flex-col rounded-3xl border border-dashed border-border bg-card/85 p-7 lg:col-span-5 sm:p-8">
+            <article className="flex min-w-0 flex-col rounded-2xl border border-dashed border-border bg-card p-3 shadow-ficha sm:rounded-3xl sm:p-7">
               <span className="w-fit rounded-full bg-muted px-3.5 py-1 text-xs font-semibold text-muted-foreground">
                 Comparativo opcional • Em definição
               </span>
 
-              <h3 className="mt-4 text-2xl font-semibold text-foreground">
+              <h3 className="mt-3 text-base font-semibold leading-tight text-foreground sm:mt-4 sm:text-2xl">
                 Chef Canino Completo
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -189,7 +189,7 @@ export function OfferAndFaqSection() {
                 futuros.
               </p>
 
-              <div className="mt-6 flex-1 space-y-3 rounded-2xl border border-border/80 bg-background/80 p-4 text-sm text-muted-foreground">
+              <div className="mt-4 flex-1 space-y-2 rounded-xl border border-border/80 bg-background/80 p-2.5 text-[11px] leading-snug text-muted-foreground sm:mt-6 sm:space-y-3 sm:rounded-2xl sm:p-4 sm:text-sm">
                 <p className="font-semibold text-foreground">O que pode compor esta opção:</p>
                 <p>• Tudo o que acompanha o plano principal Chef Canino — 150+ Receitas.</p>
                 <p>
@@ -198,14 +198,14 @@ export function OfferAndFaqSection() {
                 </p>
               </div>
 
-              <div className="mt-6">
+              <div className="mt-4 sm:mt-6">
                 <a
                   href="#oferta"
                   onClick={(event) => {
                     event.preventDefault();
                     setShowCheckoutNotice(true);
                   }}
-                  className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-border bg-background px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
+                  className="inline-flex min-h-10 w-full items-center justify-center rounded-full border border-border bg-background px-2 py-2.5 text-center text-[10px] font-semibold leading-tight text-foreground transition-colors hover:bg-muted sm:min-h-11 sm:px-5 sm:text-sm"
                 >
                   Plano em configuração
                 </a>
