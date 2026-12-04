@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { MobileStickyCta } from "@/components/chef-canino/SiteHeader";
 import { SiteFooter } from "@/components/chef-canino/SiteFooter";
+import { META_PIXEL_ID, META_PIXEL_SCRIPT, UTMIFY_SCRIPT } from "@/lib/tracking";
 
 function NotFoundComponent() {
   return (
@@ -115,8 +116,19 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="pt-BR">
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: META_PIXEL_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: UTMIFY_SCRIPT }} />
       </head>
       <body>
+        <noscript>
+          <img
+            height="1"
+            width="1"
+            style={{ display: "none" }}
+            alt=""
+            src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
+          />
+        </noscript>
         {children}
         <Scripts />
       </body>
