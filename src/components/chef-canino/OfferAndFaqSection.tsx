@@ -33,58 +33,98 @@ export function OfferAndFaqSection() {
 
   return (
     <>
-      <section id="bonus" className="scroll-mt-24 border-b border-border/70 bg-sage-soft/55 py-16 sm:py-20">
+      <section id="bonus" className="scroll-mt-24 border-b border-border/70 bg-[#f4f0e4] py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex rounded-full bg-card px-4 py-1.5 text-xs font-semibold tracking-wider text-primary uppercase">
-              Conteúdo incluído
+            <span className="inline-flex rounded-full bg-[#d6a51d] px-4 py-1.5 text-[10px] font-bold tracking-wider text-[#302419] uppercase">
+              Bônus exclusivos
             </span>
-            <h2 className="mt-4 text-3xl font-semibold text-foreground sm:text-4xl">
-              Veja tudo o que acompanha o Chef Canino
+            <h2 className="mt-4 text-3xl font-semibold text-[#302419] sm:text-4xl">
+              E tem mais: materiais especiais para você!
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-              Antes de conhecer o investimento, confira o conteúdo e os recursos que você terá para consultar na rotina.
+            <p className="mt-3 text-sm leading-relaxed text-[#65594a] sm:text-base">
+              Além das receitas, você recebe materiais complementares para facilitar a rotina com seu cão.
             </p>
           </div>
 
-          <div className="mx-auto mt-10 grid max-w-5xl gap-5 sm:grid-cols-2">
-            <article className="rounded-3xl border border-primary/25 bg-card p-6 shadow-ficha sm:p-7">
-              <p className="text-xs font-semibold tracking-wider text-primary uppercase">Material principal</p>
-              <h3 className="mt-3 text-2xl font-semibold text-foreground">150+ receitas caseiras para cães</h3>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                Um repertório digital organizado para facilitar a consulta e o planejamento dos preparos.
-              </p>
-            </article>
-            <article className="rounded-3xl border border-border bg-card p-6 shadow-ficha sm:p-7">
-              <p className="text-xs font-semibold tracking-wider text-primary uppercase">Formato visual</p>
-              <h3 className="mt-3 text-2xl font-semibold text-foreground">Fichas práticas e fáceis de consultar</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Cada ficha reúne ingredientes e modo de preparo em uma apresentação direta, para consultar no celular, tablet ou computador.
-              </p>
-            </article>
-            <article className="rounded-3xl border border-border bg-card p-6 shadow-ficha sm:p-7">
-              <p className="text-xs font-semibold tracking-wider text-primary uppercase">Conteúdo organizado</p>
-              <h3 className="mt-3 text-2xl font-semibold text-foreground">Categorias para encontrar ideias</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Proteínas cozidas, acompanhamentos, petiscos assados e combinações simples.
-              </p>
-            </article>
-            <article className="rounded-3xl border border-border bg-card p-6 shadow-ficha sm:p-7">
-              <p className="text-xs font-semibold tracking-wider text-primary uppercase">Consulta flexível</p>
-              <h3 className="mt-3 text-2xl font-semibold text-foreground">Acesso digital e opção de impressão</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Consulte as fichas na tela ou imprima as que desejar manter à mão.
-              </p>
-            </article>
-          </div>
-
-          <div className="mt-10 flex justify-center">
-            <a
-              href="#oferta"
-              className="inline-flex min-h-14 w-full max-w-xl items-center justify-center rounded-full bg-terracotta px-6 py-4 text-center text-sm font-bold text-terracotta-foreground shadow-sm transition-opacity hover:opacity-95 sm:text-base"
-            >
-              CONTINUAR PARA O RESUMO E INVESTIMENTO
-            </a>
+          <div className="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-3">
+            {[
+              {
+                title: "10 receitas de petiscos naturais do Chef Canino",
+                description: "Mais opções para agradar seu pet em diferentes momentos do dia.",
+                cover: "from-[#f5d37b] via-[#f8edc9] to-[#d69d32]",
+                accent: "text-[#7a481b]",
+                tag: "PETISCOS NATURAIS",
+                subtitle: "10 RECEITAS",
+                icon: "🐶",
+              },
+              {
+                title: "Guia de alimentação saudável para pets",
+                description: "Ingredientes recomendados e ideias para uma rotina alimentar mais variada.",
+                cover: "from-[#d9e3c6] via-[#f2f1d9] to-[#9aaf79]",
+                accent: "text-[#34533a]",
+                tag: "ALIMENTAÇÃO",
+                subtitle: "SAUDÁVEL PARA PETS",
+                icon: "🥕",
+              },
+              {
+                title: "Guia de sobras seguras para pets",
+                description: "Orientações para identificar alimentos adequados e evitar itens perigosos.",
+                cover: "from-[#f5d58c] via-[#fff0c9] to-[#d8a34c]",
+                accent: "text-[#8a531d]",
+                tag: "GUIA DE",
+                subtitle: "SOBRAS SEGURAS",
+                icon: "🐕",
+              },
+              {
+                title: "Planner de alimentação do cachorro",
+                description: "Organize refeições e mantenha uma rotina mais prática durante a semana.",
+                cover: "from-[#d8e2c8] via-[#f7e7c4] to-[#a5b77f]",
+                accent: "text-[#31533b]",
+                tag: "PLANNER DE",
+                subtitle: "ALIMENTAÇÃO",
+                icon: "📋",
+              },
+              {
+                title: "Guia rápido de alimentos seguros e proibidos",
+                description: "Consulta rápida para reconhecer alimentos adequados e os que devem ser evitados.",
+                cover: "from-[#f2dfc0] via-[#fff0d9] to-[#d7b27c]",
+                accent: "text-[#31533b]",
+                tag: "GUIA RÁPIDO",
+                subtitle: "ALIMENTOS SEGUROS E PROIBIDOS",
+                icon: "✓",
+              },
+              {
+                title: "Lista de compras semanal",
+                description: "Uma lista prática para organizar os ingredientes e facilitar o planejamento semanal.",
+                cover: "from-[#d7e2c7] via-[#f4e9ce] to-[#b2c18b]",
+                accent: "text-[#31533b]",
+                tag: "LISTA DE",
+                subtitle: "COMPRAS SEMANAL",
+                icon: "🛒",
+              },
+            ].map((bonus, index) => (
+              <article key={bonus.title} className="flex min-w-0 flex-col items-center text-center">
+                <span className="mb-3 inline-flex rounded-full bg-[#526d55] px-3 py-1 text-[9px] font-bold tracking-wide text-white sm:text-[10px]">
+                  #{index + 1} • BÔNUS INCLUSO
+                </span>
+                <div className="relative flex h-52 w-full max-w-[190px] items-center justify-center sm:h-60">
+                  <div className={`relative flex h-full w-[78%] flex-col items-center overflow-hidden rounded-r-lg border border-[#8d784d]/50 bg-gradient-to-br ${bonus.cover} px-2 py-4 shadow-[5px_7px_10px_rgba(45,35,20,0.22)]`}>
+                    <div className="absolute inset-y-0 left-0 w-3 border-r border-black/10 bg-black/10" />
+                    <span className={`mt-2 text-[9px] font-black uppercase tracking-wider ${bonus.accent}`}>{bonus.tag}</span>
+                    <strong className={`mt-2 text-center text-sm font-black uppercase leading-tight sm:text-base ${bonus.accent}`}>{bonus.subtitle}</strong>
+                    <span className="my-2 text-4xl drop-shadow-sm">{bonus.icon}</span>
+                    <span className="mt-auto rounded-full bg-white/75 px-2 py-1 text-[8px] font-bold uppercase tracking-wide text-[#4d5738]">Chef Canino</span>
+                  </div>
+                </div>
+                <h3 className="mt-3 w-full border-b border-[#cfc6b5] pb-3 text-[10px] font-bold uppercase leading-snug tracking-wide text-[#302419] sm:text-xs">
+                  {bonus.title}
+                </h3>
+                <p className="mt-3 text-[10px] leading-relaxed text-[#65594a] sm:text-xs">
+                  {bonus.description}
+                </p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
