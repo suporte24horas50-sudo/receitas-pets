@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import heroChefCanino from "@/assets/hero-chef-canino.jpg";
 
 import { ContentAndSamplesSection } from "@/components/chef-canino/ContentAndSamplesSection";
 import { HeroSection } from "@/components/chef-canino/HeroSection";
@@ -21,7 +22,10 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: "/" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [
+      { rel: "preload", href: heroChefCanino, as: "image" },
+      { rel: "canonical", href: "/" },
+    ],
     scripts: [
       {
         type: "application/ld+json",
