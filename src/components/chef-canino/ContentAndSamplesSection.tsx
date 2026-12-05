@@ -12,11 +12,10 @@ export function ContentAndSamplesSection() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <h2 className="text-3xl font-semibold text-foreground sm:text-4xl">
-              O que você vai encontrar no Chef Canino
+              Mais de 150 receitas organizadas para você encontrar com facilidade
             </h2>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-              Mais de 150 ideias caseiras distribuídas em categorias práticas para facilitar sua
-              escolha no dia a dia.
+              O Chef Canino reúne opções em quatro categorias. Assim, você localiza o tipo de preparo e consulta os ingredientes sem percorrer páginas soltas.
             </p>
           </div>
 
@@ -58,11 +57,10 @@ export function ContentAndSamplesSection() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <h2 className="text-3xl font-semibold text-foreground sm:text-4xl">
-              Veja exemplos de como são as fichas visuais
+              Veja como as receitas são apresentadas
             </h2>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-              Quatro amostras ilustrativas preparadas apenas com ingredientes simples e sem
-              temperos, mostrando a clareza de leitura de cada ficha.
+              Estas quatro amostras mostram como cada ficha reúne ingredientes, preparo e observações em um formato visual e fácil de consultar.
             </p>
           </div>
 
@@ -140,7 +138,7 @@ export function ContentAndSamplesSection() {
               className="h-auto min-h-14 w-full max-w-xl gap-3 rounded-full bg-terracotta px-6 py-4 text-sm font-bold whitespace-normal text-terracotta-foreground shadow-sm hover:opacity-95 sm:text-base"
             >
               <a href="#bonus">
-                VER TUDO O QUE ACOMPANHA O CHEF CANINO
+                CONHEÇA OS 6 BÔNUS DO PLANO COMPLETO
                 <ArrowRight aria-hidden="true" />
               </a>
             </Button>
