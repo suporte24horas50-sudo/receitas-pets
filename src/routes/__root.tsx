@@ -96,10 +96,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&display=swap",
-      },
-      {
-        rel: "stylesheet",
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
@@ -116,9 +112,13 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="pt-BR">
       <head>
         <HeadContent />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&display=swap";var link=document.createElement("link");link.rel="stylesheet";link.href=href;link.media="print";link.onload=function(){link.media="all";};document.head.appendChild(link);})();`,
+          }}
+        />
         <script dangerouslySetInnerHTML={{ __html: META_PIXEL_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: UTMIFY_SCRIPT }} />
-        <script dangerouslySetInnerHTML={{ __html: CLARITY_SCRIPT }} />
       </head>
       <body>
         <noscript>
@@ -177,6 +177,36 @@ function OfferCountdownBar() {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  // Session analytics waits until the main page has loaded so it does not compete with LCP.
+  useEffect(() => {
+    let cancelled = false;
+    let clarityTimer: number | undefined;
+
+    const injectClarity = () => {
+      if (cancelled || document.querySelector("[data-chef-canino-clarity]")) return;
+      const bootstrap = document.createElement("script");
+      bootstrap.dataset.chefCaninoClarity = "true";
+      bootstrap.textContent = CLARITY_SCRIPT;
+      document.head.appendChild(bootstrap);
+    };
+
+    const scheduleClarity = () => {
+      clarityTimer = window.setTimeout(injectClarity, 1200);
+    };
+
+    if (document.readyState === "complete") {
+      scheduleClarity();
+    } else {
+      window.addEventListener("load", scheduleClarity, { once: true });
+    }
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", scheduleClarity);
+      if (clarityTimer !== undefined) window.clearTimeout(clarityTimer);
+    };
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
