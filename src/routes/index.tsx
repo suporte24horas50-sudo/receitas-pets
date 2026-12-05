@@ -8,7 +8,7 @@ import { RoutineAndPreviewSection } from "@/components/chef-canino/RoutineAndPre
 
 const PAGE_TITLE = "Chef Canino — +150 Receitas Caseiras para Cães em Fichas Visuais";
 const PAGE_DESCRIPTION =
-  "Guia digital com mais de 150 receitas caseiras para cães em fichas visuais práticas, organizadas por categoria e simples de preparar no dia a dia.";
+  "Mais de 150 receitas caseiras para cães em fichas visuais, organizadas por categoria para facilitar a consulta dos ingredientes e do preparo.";
 
 export const Route = createFileRoute("/")({
   component: ChefCaninoLandingPage,
