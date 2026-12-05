@@ -73,11 +73,11 @@ export const HERO_CONTENT = {
   title: "Chef Canino",
   highlight: "150+ Receitas Caseiras para Cães",
   description:
-    "Mais variedade e carinho na rotina alimentar do seu cão, com fichas visuais práticas, fáceis de consultar e simples de preparar.",
+    "Tenha mais de 150 receitas e ideias caseiras reunidas em fichas visuais. Consulte ingredientes e modo de preparo com facilidade, sem precisar procurar em vários lugares.",
   bullets: [
-    "Fichas visuais claras, no celular ou impressas",
-    "Preparo descomplicado com ingredientes do dia a dia",
-    "Receitas organizadas por categoria",
+    "Mais de 150 receitas organizadas por categoria",
+    "Ingredientes e modo de preparo em fichas visuais",
+    "Consulte no celular, tablet ou computador",
   ],
   cta: "QUERO CONHECER O CHEF CANINO",
   samplesCta: "Ver fichas de exemplo",
@@ -90,28 +90,28 @@ export const CONTENT_CATEGORIES: CategoryItem[] = [
     id: "proteinas",
     title: "Proteínas cozidas",
     description:
-      "Sugestões com cortes simples e preparos sem temperos, focados em textura macia e manuseio prático na cozinha de casa.",
+      "Ideias com proteínas cozidas e sem temperos, apresentadas em fichas para consulta rápida.",
     examples: "Ex.: peito de frango desfiado, patinho moído cozido, tilápia sem espinhas.",
   },
   {
     id: "acompanhamentos",
     title: "Acompanhamentos leves",
     description:
-      "Legumes, raízes e grãos bem cozidos que facilitam variar o cardápio com ingredientes comuns de feira e mercado.",
+      "Sugestões de legumes, raízes e grãos bem cozidos para variar as combinações do material.",
     examples: "Ex.: abóbora cabotiá, cenoura, batata-doce, abobrinha e arroz bem cozido.",
   },
   {
     id: "petiscos",
     title: "Petiscos assados",
     description:
-      "Biscoitos caseiros de forno com poucos ingredientes, ideais para momentos de carinho e interação na rotina.",
+      "Opções de biscoitos caseiros assados, com poucos ingredientes e instruções diretas.",
     examples: "Ex.: biscoitos de aveia com banana, abóbora cozida e preparos simples de assadeira.",
   },
   {
     id: "combinacoes",
     title: "Combinações simples",
     description:
-      "Tigelas práticas que reúnem proteína e acompanhamento em fichas diretas, pensadas para consulta rápida no dia a dia.",
+      "Combinações de proteína e acompanhamento reunidas em uma ficha, para facilitar a consulta.",
     examples: "Ex.: combinados de frango com abóbora, carne com cenoura ou peixe com batata-doce.",
   },
 ];
@@ -232,19 +232,19 @@ export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
     step: "01",
     title: "Confirmação da compra",
     description:
-      "Assim que o link de checkout oficial for publicado, você escolhe seu plano e finaliza o pedido com segurança.",
+      "Escolha o Plano Básico ou Completo e finalize seu pedido pelo checkout da Cakto.",
   },
   {
     step: "02",
     title: "Acesso digital ao material",
     description:
-      "Acesso digital após a confirmação da compra, para você consultar as fichas no celular, tablet ou computador.",
+      "Após a confirmação do pagamento, siga as instruções de acesso ao material digital.",
   },
   {
     step: "03",
     title: "Consulta e preparo em casa",
     description:
-      "Escolha uma categoria, revise os ingredientes com a orientação do seu médico-veterinário e prepare em casa com praticidade.",
+      "Escolha uma ficha, confira os ingredientes e consulte o preparo. Antes de oferecer ao cão, valide a adequação com o médico-veterinário.",
   },
 ];
 
@@ -253,13 +253,13 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "formato",
     question: "Em qual formato recebo o Chef Canino?",
     answer:
-      "O Chef Canino é um material 100% digital, organizado em fichas visuais para facilitar a leitura no celular, tablet ou computador. Você também pode imprimir as fichas que usar com mais frequência.",
+      "É um material 100% digital, organizado em fichas visuais. Você pode consultar no celular, tablet ou computador e imprimir as fichas que preferir.",
   },
   {
     id: "consulta",
     question: "Como funciona a consulta das fichas no dia a dia?",
     answer:
-      "As receitas ficam separadas por categorias — como proteínas cozidas, acompanhamentos, petiscos assados e combinações simples — para você encontrar rapidamente uma opção sem precisar procurar em dezenas de páginas soltas.",
+      "As fichas ficam separadas em quatro categorias: proteínas cozidas, acompanhamentos leves, petiscos assados e combinações simples. Assim, você encontra o tipo de preparo com mais facilidade.",
   },
   {
     id: "para-quem",
