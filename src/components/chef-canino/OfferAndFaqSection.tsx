@@ -95,10 +95,10 @@ export function OfferAndFaqSection() {
               Bônus exclusivos
             </span>
             <h2 className="mt-4 text-3xl font-semibold text-[#302419] sm:text-4xl">
-              E tem mais: materiais especiais para você!
+              No Plano Completo, você recebe mais 6 materiais
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#65594a] sm:text-base">
-              Além das receitas, você recebe materiais complementares para facilitar a rotina com seu cão.
+              Além das 150+ receitas, o Plano Completo reúne materiais extras para ajudar na organização e consulta da rotina.
             </p>
           </div>
 
@@ -188,10 +188,10 @@ export function OfferAndFaqSection() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-semibold text-white sm:text-4xl">
-              Escolha como conhecer o Chef Canino
+              Escolha seu plano e veja tudo o que está incluído
             </h2>
             <p className="mt-3 text-base leading-relaxed text-white/85">
-              Escolha o plano ideal para sua rotina e tenha suas receitas organizadas em um só lugar.
+              Compare os conteúdos: o Básico inclui as 150+ receitas; o Completo acrescenta 6 materiais extras.
             </p>
           </div>
 
@@ -205,7 +205,7 @@ export function OfferAndFaqSection() {
                 Chef Canino — 150+ Receitas
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                O essencial para começar: e-book digital com mais de 150 receitas caseiras para cães.
+                Tenha acesso às 150+ receitas em fichas visuais organizadas por categoria.
               </p>
 
               <div className="mt-4 rounded-xl border border-border bg-sand-soft/80 px-2.5 py-3 sm:mt-6 sm:rounded-2xl sm:px-4 sm:py-3.5">
@@ -234,7 +234,7 @@ export function OfferAndFaqSection() {
                   onClick={openUpsell}
                   className="inline-flex min-h-10 w-full items-center justify-center rounded-full bg-terracotta px-2 py-2.5 text-center text-[10px] font-semibold leading-tight tracking-wide text-terracotta-foreground shadow-sm transition-opacity hover:opacity-95 sm:min-h-12 sm:px-5 sm:text-sm"
                 >
-                  QUERO O PLANO BÁSICO
+                  SELECIONAR PLANO BÁSICO
                 </button>
                 <p className="mt-2 text-center text-[10px] leading-snug text-muted-foreground sm:text-xs">
                   Veja uma condição especial antes de finalizar.
@@ -251,7 +251,7 @@ export function OfferAndFaqSection() {
                 Chef Canino Completo
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                O e-book com 150+ receitas e os 6 bônus exclusivos para complementar sua rotina.
+                Receba as 150+ receitas e mais 6 materiais extras para consulta, planejamento e organização.
               </p>
 
               <div className="mt-4 rounded-xl border border-[#d6a51d]/50 bg-[#fbf3d9] px-2.5 py-3 sm:mt-6 sm:rounded-2xl sm:px-4 sm:py-3.5">
@@ -280,7 +280,7 @@ export function OfferAndFaqSection() {
                   onClick={() => trackInitiateCheckout(24.90, "completo", "Chef Canino Completo — R$ 24,90")}
                   className="inline-flex min-h-10 w-full items-center justify-center rounded-full bg-[#315b38] px-2 py-2.5 text-center text-[10px] font-semibold leading-tight text-white shadow-sm transition-opacity hover:opacity-95 sm:min-h-12 sm:px-5 sm:text-sm"
                 >
-                  QUERO O PLANO COMPLETO
+                  QUERO O COMPLETO + 6 BÔNUS
                 </a>
                 <p className="mt-2 text-center text-[10px] leading-snug text-muted-foreground sm:text-xs">
                   Pagamento único de R$ 24,90.
@@ -318,13 +318,13 @@ export function OfferAndFaqSection() {
             <div className="text-center">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#d6a51d] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#302419]">
                 <Gift className="size-3.5" aria-hidden="true" />
-                Condição especial de upgrade
+                Oferta especial de upgrade
               </span>
               <h2 id="chef-canino-upsell-title" className="mt-4 text-2xl font-bold leading-tight text-[#302419] sm:text-3xl">
-                Espere! Leve o Chef Canino Completo
+                Aproveite o upgrade para o Chef Canino Completo
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#665847]">
-                Por apenas <strong>R$ 19,90</strong>, você leva o e-book com 150+ receitas e os 6 bônus exclusivos.
+                Por <strong>R$ 19,90</strong>, você leva as 150+ receitas e os 6 materiais extras do Plano Completo.
               </p>
             </div>
 
@@ -380,7 +380,7 @@ export function OfferAndFaqSection() {
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="text-3xl font-semibold text-foreground sm:text-4xl">
-              Dúvidas frequentes
+              Dúvidas antes de escolher seu plano
             </h2>
             <p className="mt-3 text-base text-muted-foreground">
               Respostas diretas sobre o formato digital, o uso das fichas e os cuidados com a
