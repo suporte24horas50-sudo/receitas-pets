@@ -5,9 +5,9 @@ export function RoutineAndPreviewSection() {
     <section id="como-funciona" className="render-when-near scroll-mt-24 border-b border-border/70 bg-background py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <h2 className="text-3xl font-semibold text-foreground sm:text-4xl">Como funciona</h2>
+          <h2 className="text-3xl font-semibold text-foreground sm:text-4xl">Do pedido à consulta: veja como funciona</h2>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-            Um caminho simples da confirmação do pedido até a consulta das fichas na sua cozinha.
+            O material é digital e foi organizado para você encontrar uma ficha e acompanhar as informações durante o preparo.
           </p>
         </div>
 
